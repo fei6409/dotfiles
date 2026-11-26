@@ -105,7 +105,7 @@ return {
                 severity_sort = true,
                 virtual_text = {
                     current_line = false,
-                    severity = { min = vim.diagnostic.severity.WARN },
+                    severity = { min = vim.diagnostic.severity.HINT },
                     format = function(d) return d.code and string.format('[%s]', d.code) or '' end,
                 },
                 virtual_lines = {
