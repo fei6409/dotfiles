@@ -27,6 +27,8 @@ brew "tree"
 brew "vim"
 # Internet file retriever
 brew "wget"
+# Audio/video downloader
+brew "yt-dlp"
 cask "font-meslo-lg-nerd-font"
 # Free and open-source media player
 cask "iina"
