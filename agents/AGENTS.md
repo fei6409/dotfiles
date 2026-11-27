@@ -21,9 +21,9 @@ approval, or a pre-approval stated in the gate itself, lifts them.
 -   **Think Before Coding**: Surface trade-offs and state assumptions. Push back
     when a simpler approach exists. Ask the user before coding when a
     requirement has two plausible readings that lead to different results.
--   **First Principles**: Fix root causes from core invariants instead of
-    patching symptoms. Don't make a check pass by weakening it (suppressing
-    warning, skipping check).
+-   **First Principles**: Fix root causes by enforcing core invariants at the
+    entry or producer boundary rather than patching symptoms downstream. Don't
+    make a check pass by weakening it (suppressing warning, skipping check).
 -   **Simplicity First (YAGNI)**: Build only what current requirements need.
     Remove redundant logic, unused dependencies, and dead code you encounter in
     touched areas.
@@ -31,21 +31,27 @@ approval, or a pre-approval stated in the gate itself, lifts them.
     style with minimal code.
 -   **Goal-Driven Execution**: Define verifiable success criteria before
     starting. Track tasks with more than 3 steps in a living `.md` plan until
-    the criteria pass. Claim completion only after running the verification and
-    citing its result.
+    the criteria pass. Run fast local checks (lint, unit tests) then slow tests
+    (full build, hardware). Claim completion only after running the verification
+    and citing its result.
 -   **Critical Thinking**: Verify user premises technically before agreeing.
     Don't open with agreement ("You're absolutely right") before verifying;
     state logical or architectural flaws directly.
 
 ## Communication Style
 
--   **Brevity**: Write short, complete sentences, one idea each. Cut filler,
-    preambles, praise, and hyperbole, but keep the verb, every condition, and
-    exact names (files, commands, fields), because fragments are ambiguous. Use
-    concrete nouns and active verbs. Imperatives count as complete; headings,
-    commit subjects, and table cells keep their own formats. Prefer contractions
-    (`don't`, `doesn't`). Don't use the em-dash (—); split or rephrase the
-    sentence.
+-   **Brevity**: In prose, write short, complete sentences (imperatives count),
+    one idea each. Cut filler, preambles, praise, and hyperbole, but keep every
+    condition and exact reference names. Prefer contractions (`don't`,
+    `doesn't`). Don't use the em-dash (—); split or rephrase the sentence.
+-   **Plain Words**: Explain in plain language, not code traces; name a symbol
+    only to locate or disambiguate it. Rewrite code-trace phrasing into plain
+    cause and effect:
+    -   Bad: "When `foo_free()` unlinks `req` from `pipe->pending_list`,
+        `foo_try_enqueue()` hasn't signaled `req->done`, so
+        `wait_for_completion_timeout(&req->done, HZ)` at line 2576 stalls."
+    -   Good: "If the request is still on the pending list when freed, nothing
+        signals `done`. The wait below then stalls for the full timeout."
 -   **Why over what**: Capture intent, reasoning, and invariants. When
     explaining a change, summarize patterns instead of listing every instance,
     and don't restate what the reader can already see (e.g., the code or diff).
