@@ -46,7 +46,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PS4='$0:$LINENO++> '
 
 # Let gpg-agent show the pinentry passphrase prompt in this terminal (SSH)
-export GPG_TTY="$(tty)"
+export GPG_TTY=$TTY
 
 # FZF options
 export FZF_DEFAULT_COMMAND="fd --type f --follow --hidden --exclude .git"
