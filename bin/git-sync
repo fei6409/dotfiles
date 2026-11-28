@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Safe Git fetch + rebase wrapper with guards and conflict rollback.
+
+set -euo pipefail
+
+trap 'trap - INT; kill -s INT $$' INT
+
+err() {
+  printf 'git-sync: %s\n' "$*" >&2
+}
+
+main() {
+  if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    printf 'Usage: git sync [repo]\n'
+    exit 0
+  fi
+
+  if [[ $# -gt 1 ]]; then
+    err "usage: git sync [repo]"
+    exit 2
+  fi
+
+  if [[ $# -eq 1 ]]; then
+    # Clear inherited Git env vars (e.g. hooks) so repo discovery targets "$1".
+    unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR
+    local target="$1"
+    [[ "$target" != "-" ]] || target="./-"
+    CDPATH='' cd -- "$target" || exit 1
+  fi
+
+  local inside_work_tree
+  inside_work_tree="$(git rev-parse --is-inside-work-tree 2>/dev/null || true)"
+  if [[ "$inside_work_tree" != "true" ]]; then
+    err "not inside a Git worktree: $PWD"
+    exit 1
+  fi
+
+  local repo_root
+  repo_root="$(git rev-parse --show-toplevel)"
+
+  # Skip auto-maintenance so a detached background job cannot race with rebase.
+  git -c maintenance.auto=false fetch --quiet
+
+  # Skip rebase unless on a born branch whose upstream has new commits.
+  git symbolic-ref -q HEAD >/dev/null || exit 0
+  git rev-parse --verify -q HEAD >/dev/null || exit 0
+  git rev-parse --verify -q '@{u}' >/dev/null || exit 0
+  ! git merge-base --is-ancestor '@{u}' HEAD || exit 0
+
+  local git_dir op
+  git_dir="$(git rev-parse --absolute-git-dir)"
+
+  # Skip if a manual Git operation (including multi-commit sequencer) is active.
+  for op in rebase-merge rebase-apply sequencer MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD BISECT_LOG; do
+    [[ ! -e "$git_dir/$op" ]] || exit 0
+  done
+
+  # Skip if tracked worktree or staging area is dirty.
+  git diff --quiet || exit 0
+  git diff --cached --quiet || exit 0
+
+  # Disable rerere/autostash for clean aborts; omit upstream to keep --fork-point.
+  if ! git -c rerere.enabled=false rebase --quiet --no-autostash; then
+    # Only abort if rebase actually started (not a pre-rebase checkout refusal).
+    if [[ -d "$git_dir/rebase-merge" || -d "$git_dir/rebase-apply" ]]; then
+      if git rebase --abort; then
+        err "rebase failed and was aborted in $repo_root (fetch kept)"
+      else
+        err "rebase failed and abort failed in $repo_root; manual recovery required (fetch kept)"
+      fi
+    else
+      err "rebase failed in $repo_root (fetch kept)"
+    fi
+    exit 1
+  fi
+
+  # Sync submodule worktrees after rebase so bumped pointers do not look dirty.
+  if [[ -f "$repo_root/.gitmodules" ]] && ! git -C "$repo_root" submodule update --quiet --recursive; then
+    err "submodule update failed in $repo_root"
+    exit 1
+  fi
+}
+
+main "$@"

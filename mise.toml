@@ -97,6 +97,7 @@ dotfiles.default_mode = "symlink"
 
 # Local Binaries
 "~/.local/bin/better-git-branch" = { source = "~/dotfiles/bin/better-git-branch" }
+"~/.local/bin/git-sync" = { source = "~/dotfiles/bin/git-sync" }
 "~/.local/bin/herdr-navi-path" = { source = "~/dotfiles/bin/herdr-navi-path" }
 "~/.local/bin/tmux-navi-path" = { source = "~/dotfiles/bin/tmux-navi-path" }
 "~/.local/bin/ssh-forward" = { source = "~/dotfiles/bin/ssh-forward" }
