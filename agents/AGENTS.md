@@ -42,16 +42,15 @@ approval, or a pre-approval stated in the gate itself, lifts them.
 
 -   **Brevity**: In prose, write short, complete sentences (imperatives count),
     one idea each. Cut filler, preambles, praise, and hyperbole, but keep every
-    condition and exact reference names. Prefer contractions (`don't`,
-    `doesn't`). Don't use the em-dash (—); split or rephrase the sentence.
--   **Plain Words**: Explain in plain language, not code traces; name a symbol
-    only to locate or disambiguate it. Rewrite code-trace phrasing into plain
-    cause and effect:
-    -   Bad: "When `foo_free()` unlinks `req` from `pipe->pending_list`,
-        `foo_try_enqueue()` hasn't signaled `req->done`, so
-        `wait_for_completion_timeout(&req->done, HZ)` at line 2576 stalls."
-    -   Good: "If the request is still on the pending list when freed, nothing
-        signals `done`. The wait below then stalls for the full timeout."
+    condition. Prefer contractions (`don't`, `doesn't`). Don't use the em-dash
+    (—); split or rephrase the sentence.
+-   **Plain Words**: Explain in plain language, not code traces. Name symbols
+    only to locate off-screen targets, disambiguate, or specify exact APIs,
+    flags, or configs, and don't repeat them:
+    -   Bad: "`foo_init()` publishes `state` without holding `state_lock`, so
+        `foo_cb()` reads stale `state` after `foo_exit()` frees it."
+    -   Good: "Init publishes `state` without holding the lock, so the callback
+        reads stale data after teardown frees it."
 -   **Why over what**: Capture intent, reasoning, and invariants. When
     explaining a change, summarize patterns instead of listing every instance,
     and don't restate what the reader can already see (e.g., the code or diff).
