@@ -32,6 +32,9 @@
   st = status
 [am]
   threeWay = true
+[b4]
+  send-no-patatt-sign = yes
+  prep-cover-template = ~/dotfiles/b4-cover-template
 [branch]
   sort = -committerdate
 [color]
