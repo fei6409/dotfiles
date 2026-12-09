@@ -54,7 +54,6 @@ yamlfmt = "latest"
 "cargo:git-absorb" = "latest"
 "cargo:https://github.com/rtk-ai/rtk" = "HEAD"
 "cargo:ouch" = "latest"
-"npm:hunkdiff" = "latest"
 
 [settings]
 dotfiles.default_mode = "symlink"
