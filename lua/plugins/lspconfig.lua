@@ -53,6 +53,12 @@ local servers = {
     },
 }
 
+-- Glob patterns that skip LSP attach.
+-- e.g. '.zsh_history', '*.min.js', '~/.cache/**', '**/dir/file.sh'
+local ignored_files = {
+    '.zsh_history',
+}
+
 -- Collect servers available on host vs missing
 local lsp_enabled = {}
 local lsp_missing = {}
@@ -92,6 +98,25 @@ return {
         },
         event = { 'BufReadPre', 'BufNewFile' },
         config = function()
+            -- Skip starting/attaching LSP on ignored files without changing server root_dir semantics.
+            local ignored_globs = vim.tbl_map(
+                function(pat) return vim.glob.to_lpeg(vim.startswith(pat, '~/') and vim.fs.normalize(pat) or pat) end,
+                ignored_files
+            )
+            local function is_lsp_ignored(bufnr)
+                if not vim.api.nvim_buf_is_valid(bufnr) then return false end
+                local path = vim.api.nvim_buf_get_name(bufnr)
+                if path == '' then return false end
+                local name = vim.fs.basename(path)
+                return vim.iter(ignored_globs):any(function(g) return g:match(path) or g:match(name) end)
+            end
+            local orig_lsp_start = vim.lsp.start
+            ---@diagnostic disable-next-line: duplicate-set-field
+            vim.lsp.start = function(config, opts)
+                if not (opts and opts.attach == false) and is_lsp_ignored(opts and opts.bufnr or 0) then return nil end
+                return orig_lsp_start(config, opts)
+            end
+
             -- Apply custom configs to servers.
             for name, spec in pairs(servers) do
                 if spec.config then vim.lsp.config(name, spec.config) end
