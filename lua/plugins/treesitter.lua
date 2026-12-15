@@ -9,14 +9,18 @@ return {
         -- filetype -> parser name
         local languages = {
             bash = 'bash',
+            bp = 'bp',
             c = 'c',
+            cpp = 'cpp',
             dts = 'devicetree',
             gitcommit = 'gitcommit',
             gitconfig = 'git_config',
             gitrebase = 'git_rebase',
+            go = 'go',
             help = 'vimdoc',
             kconfig = 'kconfig',
             lua = 'lua',
+            make = 'make',
             markdown = 'markdown',
             python = 'python',
             rust = 'rust',
