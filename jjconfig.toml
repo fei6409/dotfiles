@@ -13,7 +13,6 @@ diff-formatter = ":git"
 editor = "nvim"
 log-word-wrap = true
 pager = ["delta", "--side-by-side"]
-# pager = ["hunk", "pager"]
 
 [snapshot]
 # Auto-sync stale working copies after background or multi-workspace updates

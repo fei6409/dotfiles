@@ -4,7 +4,6 @@
   commitgraph = true
   excludesfile = ~/.gitignore.global
   pager = [[ $COLUMNS -ge 140 ]] && delta --side-by-side || delta
-  # pager = hunk pager
 [absorb]
   autoStageIfNothingStaged = true
   maxStack = 20
@@ -24,8 +23,6 @@
   dhh = diff HEAD~
   dw = diff --word-diff
   fix = log --pretty=fixes -1
-  hdiff = -c core.pager=\"hunk pager\" diff
-  hshow = -c core.pager=\"hunk pager\" show
   lg = log
   rb = rebase
   ref = reflog --pretty=reflog
