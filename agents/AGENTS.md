@@ -24,9 +24,10 @@ approval, or a pre-approval stated in the gate itself, lifts them.
 -   **First Principles**: Fix root causes by enforcing core invariants at the
     entry or producer boundary rather than patching symptoms downstream. Don't
     make a check pass by weakening it (suppressing warning, skipping check).
--   **Simplicity First (YAGNI)**: Build only what current requirements need.
-    Remove redundant logic, unused dependencies, and dead code you encounter in
-    touched areas.
+-   **Simplicity First (YAGNI)**: Build only for verified contracts and current
+    requirements. Match observed schemas; don't guess or guard against edge
+    cases outside the contract. Remove redundant logic, unused dependencies, and
+    dead code in touched areas.
 -   **Surgical Changes**: Touch only required areas. Match existing codebase
     style with minimal code.
 -   **Goal-Driven Execution**: Define verifiable success criteria before
@@ -89,6 +90,10 @@ approval, or a pre-approval stated in the gate itself, lifts them.
 -   **Task Concurrency**: Run tasks that contend for resources or mutate shared
     state (e.g., builds, benchmarks, flashing) one at a time. Parallelize only
     read-only or isolated tasks.
+-   **Log Redirection**: Redirect builds, deploys, tests, and log dumps with
+    `> /tmp/<name>.log 2>&1`, and don't poll while running. Inspect exit code,
+    generated result files, targeted `rg` queries, or `tail`; read full build or
+    subtest logs only on failure to prevent context bloat.
 -   **Code Formatting**: Run a formatter where applicable:
     -   `ruff format` and `ruff check` for Python.
     -   `shellcheck` for shell.
@@ -116,9 +121,10 @@ approval, or a pre-approval stated in the gate itself, lifts them.
     dead-code removal) per commit. Keep each buildable and bisectable. Order
     stacks from foundational changes (base) to opinionated changes (top).
 -   **Commit Messages**: Mirror the style of `jj log -n5` / `git log -n5`
-    (subject tags, imperative mood, footers) and wrap at 72 chars. In the
-    subject, state what the change fixes or achieves, not how. Omit the body
-    when it would only restate the subject or diff.
+    (subject tags, imperative mood, footers). In the subject, state what the
+    change fixes or achieves, not how. Omit the body when it would only restate
+    the subject or diff. The body wraps at 72 chars and applies **Brevity**,
+    **Plain Words**, and **Durable Text** to state the problem and key decision.
 -   **History Editing**:
     -   **JJ**: Amend earlier commits with `jj squash -u --into <rev>` or
         `jj edit <rev>`; descendants restack automatically. In colocated
