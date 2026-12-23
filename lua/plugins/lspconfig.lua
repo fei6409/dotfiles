@@ -178,9 +178,6 @@ return {
                             vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = args.buf })
                         end, opts('LSP: Toggle inlay hints'))
                     end
-
-                    -- Opt out of 'formatexpr'
-                    vim.bo[args.buf].formatexpr = nil
                 end,
             })
         end,
