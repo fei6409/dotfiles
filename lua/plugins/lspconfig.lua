@@ -144,27 +144,32 @@ return {
             vim.api.nvim_create_autocmd('LspAttach', {
                 group = vim.api.nvim_create_augroup('UserLspConfig', {}),
                 callback = function(args)
-                    -- Default keymaps:
-                    -- "grn"  (Normal)         |vim.lsp.buf.rename()|
-                    -- "gra"  (Normal/Visual)  |vim.lsp.buf.code_action()|
-                    -- "grr"  (Normal)         |vim.lsp.buf.references()|
-                    -- "gri"  (Normal)         |vim.lsp.buf.implementation()|
-                    -- "gO"   (Normal)         |vim.lsp.buf.document_symbol()|
-                    -- "[d"   (Normal)         |vim.diagnostic.jump({ count = -1 })|
-                    -- "]d"   (Normal)         |vim.diagnostic.jump({ count = 1 })|
-                    -- "gd"   (Normal)         Go to local definition
-                    -- "gD"   (Normal)         Go to global definition
-                    -- "K"    (Normal)         |vim.lsp.buf.hover()|
-                    -- <C-s>  (Insert)         |vim.lsp.buf.signature_help()|
+                    -- Default keymaps (Neovim 0.13):
+                    -- [vim.lsp.buf]
+                    --   "K"          (n)    |vim.lsp.buf.hover()|
+                    --   "gO"         (n)    |vim.lsp.buf.document_symbol()|
+                    --   "gra"        (n,x)  |vim.lsp.buf.code_action()|
+                    --   "gri"        (n)    |vim.lsp.buf.implementation()|
+                    --   "grn"        (n)    |vim.lsp.buf.rename()|
+                    --   "grr"        (n)    |vim.lsp.buf.references()|
+                    --   "grt"        (n)    |vim.lsp.buf.type_definition()|
+                    --   "<C-s>"      (i,s)  |vim.lsp.buf.signature_help()|
+                    --   "an" / "in"  (x,o)  treesitter / |vim.lsp.buf.selection_range()|
+                    --   "<C-]>"      (n)    LSP definition via 'tagfunc'
+                    -- [vim.diagnostic]
+                    --   "[d" / "]d"  (n)    |vim.diagnostic.jump()| prev/next (supports count)
+                    --   "[D" / "]D"  (n)    |vim.diagnostic.jump()| first/last
+                    --   "<C-w>d"     (n)    |vim.diagnostic.open_float()| (also <C-w><C-d>)
 
                     local client = vim.lsp.get_client_by_id(args.data.client_id)
                     local keyset = vim.keymap.set
                     local opts = function(desc) return { buffer = args.buf, silent = true, desc = desc } end
 
                     -- Custom keymaps:
-                    keyset('n', 'gk', vim.diagnostic.open_float, opts('LSP: Show line diagnostics'))
                     keyset('n', 'grd', vim.lsp.buf.definition, opts('LSP: Go to definition'))
-                    keyset('n', 'grt', vim.lsp.buf.type_definition, opts('LSP: Go to type definition'))
+                    keyset('n', 'grD', vim.lsp.buf.declaration, opts('LSP: Go to declaration'))
+                    keyset('n', 'grci', vim.lsp.buf.incoming_calls, opts('LSP: Incoming calls'))
+                    keyset('n', 'grco', vim.lsp.buf.outgoing_calls, opts('LSP: Outgoing calls'))
 
                     if client and client:supports_method('textDocument/inlayHint', args.buf) then
                         vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
