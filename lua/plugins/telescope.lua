@@ -25,6 +25,11 @@ return {
         { '<leader>sli', '<cmd>Telescope lsp_implementations<cr>', desc = '[S]earch [L]SP [I]mplementations' },
         { '<leader>slr', '<cmd>Telescope lsp_references<cr>', desc = '[S]earch [L]SP [R]eferences' },
         { '<leader>sls', '<cmd>Telescope lsp_document_symbols<cr>', desc = '[S]earch [L]SP [S]ymbols' },
+        {
+            '<leader>slw',
+            '<cmd>Telescope lsp_dynamic_workspace_symbols<cr>',
+            desc = '[S]earch [L]SP [W]orkspace symbols',
+        },
     },
     init = function()
         ---@diagnostic disable-next-line: duplicate-set-field
