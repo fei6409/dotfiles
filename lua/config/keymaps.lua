@@ -66,6 +66,13 @@ keyset('n', '<leader>q', function()
     end
 end, { desc = 'Close current buffer' })
 
+-- Toggle buffer diagnostics
+keyset('n', '<F1>', function()
+    local enabled = not vim.diagnostic.is_enabled { bufnr = 0 }
+    vim.diagnostic.enable(enabled, { bufnr = 0 })
+    vim.notify('Diagnostics: ' .. (enabled and 'on' or 'off'))
+end, { desc = 'Toggle buffer diagnostics' })
+
 -- Print syntax info
 keyset('n', '<F4>', function()
     local attr = function(x) return vim.fn.synIDattr(x, 'name') end
