@@ -73,22 +73,8 @@ keyset('n', '<F1>', function()
     vim.notify('Diagnostics: ' .. (enabled and 'on' or 'off'))
 end, { desc = 'Toggle buffer diagnostics' })
 
--- Print syntax info
-keyset('n', '<F4>', function()
-    local attr = function(x) return vim.fn.synIDattr(x, 'name') end
-    local synid = vim.fn.synID(vim.fn.line('.'), vim.fn.col('.'), 1)
-    vim.notify('Syntax <' .. attr(synid) .. '> maps to <' .. attr(vim.fn.synIDtrans(synid)) .. '>')
-end, { desc = 'Print syntax highlight info' })
-
--- Toggle colorcolumn, customizable columns
-local colorcolumns = '72,80,100,120'
-keyset('n', '<F8>', function()
-    vim.wo.colorcolumn = (vim.wo.colorcolumn == '' and colorcolumns or '')
-    vim.notify('Colorcolumn: ' .. (vim.wo.colorcolumn == '' and 'off' or colorcolumns))
-end, { desc = 'Toggle colorcolumn' })
-
 -- Toggle line number, list mode, and signcolumn
-keyset('n', '<F9>', function()
+keyset('n', '<F2>', function()
     vim.cmd('set invnumber invlist')
     vim.cmd('IBLToggle')
     vim.wo.signcolumn = (vim.wo.signcolumn == 'yes' and 'no' or 'yes')
@@ -102,8 +88,15 @@ keyset('n', '<F9>', function()
     )
 end, { desc = 'Toggle line number' })
 
+-- Toggle colorcolumn, customizable columns
+local colorcolumns = '72,80,100,120'
+keyset('n', '<F3>', function()
+    vim.wo.colorcolumn = (vim.wo.colorcolumn == '' and colorcolumns or '')
+    vim.notify('Colorcolumn: ' .. (vim.wo.colorcolumn == '' and 'off' or colorcolumns))
+end, { desc = 'Toggle colorcolumn' })
+
 -- Toggle expandtab and tab width
-keyset('n', '<F10>', function()
+keyset('n', '<F4>', function()
     if vim.o.expandtab then
         vim.cmd('setlocal noexpandtab tabstop=8 shiftwidth=8')
         vim.notify('Tab indent (8 spaces)')
@@ -112,3 +105,10 @@ keyset('n', '<F10>', function()
         vim.notify('Space indent (4 spaces)')
     end
 end, { desc = 'Switch expandtab status' })
+
+-- Print syntax info
+keyset('n', '<F5>', function()
+    local attr = function(x) return vim.fn.synIDattr(x, 'name') end
+    local synid = vim.fn.synID(vim.fn.line('.'), vim.fn.col('.'), 1)
+    vim.notify('Syntax <' .. attr(synid) .. '> maps to <' .. attr(vim.fn.synIDtrans(synid)) .. '>')
+end, { desc = 'Print syntax highlight info' })
