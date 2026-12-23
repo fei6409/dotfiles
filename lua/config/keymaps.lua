@@ -73,11 +73,12 @@ keyset('n', '<F1>', function()
     vim.notify('Diagnostics: ' .. (enabled and 'on' or 'off'))
 end, { desc = 'Toggle buffer diagnostics' })
 
--- Toggle line number, list mode, and signcolumn
+-- Toggle number, list, signcolumn and indent lines
 keyset('n', '<F2>', function()
-    vim.cmd('set invnumber invlist')
-    vim.cmd('IBLToggle')
-    vim.wo.signcolumn = (vim.wo.signcolumn == 'yes' and 'no' or 'yes')
+    vim.wo.number = not vim.wo.number
+    vim.wo.list = not vim.wo.list
+    vim.wo.signcolumn = vim.wo.signcolumn == 'no' and 'yes' or 'no'
+    if vim.fn.exists(':IBLToggle') == 2 then vim.cmd('IBLToggle') end
     vim.notify(
         'Number: '
             .. (vim.wo.number and 'on' or 'off')
@@ -86,7 +87,7 @@ keyset('n', '<F2>', function()
             .. ', Signcolumn: '
             .. vim.wo.signcolumn
     )
-end, { desc = 'Toggle line number' })
+end, { desc = 'Toggle number, list, signcolumn and indent lines' })
 
 -- Toggle colorcolumn, customizable columns
 local colorcolumns = '72,80,100,120'
@@ -95,20 +96,16 @@ keyset('n', '<F3>', function()
     vim.notify('Colorcolumn: ' .. (vim.wo.colorcolumn == '' and 'off' or colorcolumns))
 end, { desc = 'Toggle colorcolumn' })
 
--- Toggle expandtab and tab width
+-- Toggle buffer-local tab/space indent and width
 keyset('n', '<F4>', function()
-    if vim.o.expandtab then
-        vim.cmd('setlocal noexpandtab tabstop=8 shiftwidth=8')
-        vim.notify('Tab indent (8 spaces)')
-    else
-        vim.cmd('setlocal expandtab tabstop=4 shiftwidth=4')
-        vim.notify('Space indent (4 spaces)')
-    end
-end, { desc = 'Switch expandtab status' })
+    local expand = not vim.bo.expandtab
+    local width = expand and 4 or 8
+    vim.bo.expandtab = expand
+    vim.bo.tabstop = width
+    vim.bo.shiftwidth = width
+    vim.bo.softtabstop = width
+    vim.notify((expand and 'Space' or 'Tab') .. ' indent, ' .. width .. ' spaces')
+end, { desc = 'Toggle tab/space and width' })
 
--- Print syntax info
-keyset('n', '<F5>', function()
-    local attr = function(x) return vim.fn.synIDattr(x, 'name') end
-    local synid = vim.fn.synID(vim.fn.line('.'), vim.fn.col('.'), 1)
-    vim.notify('Syntax <' .. attr(synid) .. '> maps to <' .. attr(vim.fn.synIDtrans(synid)) .. '>')
-end, { desc = 'Print syntax highlight info' })
+-- Inspect highlight groups, Treesitter captures, and extmarks under cursor
+keyset('n', '<F5>', vim.show_pos, { desc = 'Inspect highlight under cursor' })
