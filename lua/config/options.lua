@@ -35,6 +35,7 @@ opt.termguicolors = true -- Enable 24-bit RGB color
 opt.textwidth = 80 -- Wrap lines at 80 characters
 opt.ttimeoutlen = 5 -- Shorten key code sequence wait time (<ESC> responsiveness)
 opt.undofile = true -- Enable persistent undo
+opt.updatetime = 2000 -- Delay before CursorHold and swapfile write
 if vim.fn.has('nvim-0.11') == 1 then
     opt.winborder = 'rounded' -- Use rouded borders on floating windows
 end
