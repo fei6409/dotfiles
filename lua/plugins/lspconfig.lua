@@ -125,7 +125,7 @@ return {
             -- Enable only servers available on host.
             vim.lsp.enable(lsp_enabled)
 
-            -- Render inline badges and current-line virtual lines only for WARN+ diagnostics.
+            -- Render inline diagnostic badges and current-line virtual lines.
             vim.diagnostic.config {
                 severity_sort = true,
                 virtual_text = {
