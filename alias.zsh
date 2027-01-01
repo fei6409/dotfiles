@@ -7,16 +7,24 @@ if_has() { command -v "$1" &>/dev/null; }
 
 alias l='ls -1A'
 alias ll='ls -lhA'
+alias cp='cp -i'
+alias ln='ln -i'
+alias mkdir='mkdir -p'
+alias mv='mv -i'
 alias rm='rm -i'
-alias rg='rg -S'
+
 alias diff='diff --color'
-alias ta='tmux attach -t'
+alias grep='grep --color=auto'
+alias rg='rg -S'
 alias rsync='rsync --verbose --progress --human-readable --compress --archive'
-alias reboot='echo $FG[red]You shall not reboot :P$FG[none]'     # no reboot via commands!
-alias shutdown='echo $FG[red]You shall not shutdown :P$FG[none]' # no shutdown via commands!
-alias clera='clear'
+alias type='type -a'
+
 alias cl='clear'
+alias clera='clear'
 alias fixmouse="printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?25h'"
+alias ta='tmux attach -t'
+alias reboot="printf '\033[31mYou shall not reboot :P\033[0m\n'"     # no reboot via commands!
+alias shutdown="printf '\033[31mYou shall not shutdown :P\033[0m\n'" # no shutdown via commands!
 # some commands like mv are aliased to `nocorrect $cmd` and sudo can't handle nocorrect
 # so just don't use that?
 # https://unix.stackexchange.com/questions/260563/sudo-nocorrect-command-not-found
@@ -29,30 +37,43 @@ alias fixmouse="printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?25h'"
 
 alias git='LANG=en_US.UTF-8 git'
 alias g='git'
+alias gco='git checkout'
+alias gnp='git --no-pager'
+alias gsh='git show'
+
 alias ga='git add'
+alias gau='git add -u'
+alias gab='git absorb -r'
 alias gama='git am --abort'
 alias gamc='git am --continue'
 alias gams='git am --skip'
-alias gab='git absorb -r'
-alias gau='git add -u'
+
 alias gb='git branch'
+alias gbd='git branch --delete'
+alias gbX='git branch --delete --force'
+alias gbl='git branch --verbose'
+alias gbr='git branch --move'
 alias gbu='git branch -u'
+
 alias gc='git commit --verbose'
 alias gca='git commit --amend'
 alias gcf='git commit --fixup'
 alias gcnv='git commit --amend --no-verify'
-alias gco='git checkout'
 alias gcs='git commit --amend --no-verify --signoff'
+
 alias gcp='git cherry-pick --ff --empty=drop'
 alias gcpa='git cherry-pick --abort'
 alias gcpc='git cherry-pick --continue'
 alias gcps='git cherry-pick --skip'
+
 alias gd='git diff'
-alias gdc='git diff --cached'
 alias gdh='git diff HEAD'
 alias gdhh='git diff HEAD~'
 alias gds='git diff --staged'
+
 alias gf='git fetch'
+alias gp='git pull'
+
 alias gfix='git log --pretty=fixes -1'
 alias gl='git log'
 alias glf='git log --follow'
@@ -62,16 +83,21 @@ alias glo='git log --pretty=compact'
 alias gloa='git log --pretty=verbose'
 alias glp='git log -p'
 alias gls='git log --stat'
-alias gnp='git --no-pager'
-alias gp='git pull'
-alias grb='git rebase --interactive'
-alias grba='git rebase --abort'
-alias grbc='git rebase --continue'
-alias grbs='git rebase --skip'
 alias gref='git reflog --pretty=reflog'
-alias grh='git reset --hard'
-alias grs='git reset --soft'
-alias gsh='git show'
+
+alias gr='git rebase'
+alias gra='git rebase --abort'
+alias grc='git rebase --continue'
+alias gri='git rebase --interactive'
+alias grs='git rebase --skip'
+
+alias grH='git reset --hard'
+alias grS='git reset --soft'
+
+alias gs='git stash'
+alias gsp='git stash pop'
+alias gss='git stash save --include-untracked'
+
 alias gst='git status'
 alias gsti='git status --ignored'
 
