@@ -35,12 +35,21 @@ if_has() { command -v "$1" &>/dev/null; }
 # shellcheck disable=SC1090
 chk_src() { [[ -f "$1" ]] && source "$1"; }
 
+# Cache tool shell-init scripts under XDG_CACHE_HOME; auto-regenerate when the binary is newer (-nt).
+_cached_init() {
+    if_has "$1" || return 0
+    local cache="${XDG_CACHE_HOME:-$HOME/.cache}/${1}_init.zsh"
+    if [[ ! -s "$cache" || "${commands[$1]}" -nt "$cache" ]]; then
+        mkdir -p "${cache:h}"
+        "$@" >| "$cache"
+    fi
+    # shellcheck disable=SC1090
+    source "$cache"
+}
+
 #
 # Exports
 #
-
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
 
 # Customize debug mode prompt for `set -x`
 export PS4='$0:$LINENO++> '
@@ -65,6 +74,10 @@ export FZF_ALT_C_COMMAND="fd --type d"
 #
 # Sources
 #
+
+_cached_init mise activate zsh
+_cached_init zoxide init zsh
+_cached_init fzf --zsh
 
 chk_src "$HOME/.utils.zsh"
 chk_src "$HOME/.alias.zsh"
@@ -109,29 +122,6 @@ zstyle ':completion:*' users fei6409 fshao root
 
 # Set file mode permission mask
 umask 022
-
-
-if_has mise && eval "$(mise activate zsh)"
-
-if if_has zoxide; then
-    _zoxide_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zoxide_init.zsh"
-    if [[ ! -s "$_zoxide_cache" ]]; then
-        mkdir -p "${_zoxide_cache:h}"
-        zoxide init zsh >| "$_zoxide_cache"
-    fi
-    source "$_zoxide_cache"
-    unset _zoxide_cache
-fi
-
-if if_has fzf; then
-    _fzf_cache="${XDG_CACHE_HOME:-$HOME/.cache}/fzf_init.zsh"
-    if [[ ! -s "$_fzf_cache" ]]; then
-        mkdir -p "${_fzf_cache:h}"
-        fzf --zsh >| "$_fzf_cache"
-    fi
-    source "$_fzf_cache"
-    unset _fzf_cache
-fi
 
 # Starship for shell prompt - https://starship.rs
 # if_has starship && eval "$(starship init zsh)"

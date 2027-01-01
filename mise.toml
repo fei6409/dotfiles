@@ -93,15 +93,6 @@ dotfiles.default_mode = "symlink"
 "~/.jjconfig.toml" = { source = "~/dotfiles/jjconfig.toml" }
 "~/.shellcheckrc" = { source = "~/dotfiles/shellcheckrc" }
 
-# Local Binaries
-"~/.local/bin/better-git-branch" = { source = "~/dotfiles/bin/better-git-branch" }
-"~/.local/bin/git-sync" = { source = "~/dotfiles/bin/git-sync" }
-"~/.local/bin/herdr-navi-path" = { source = "~/dotfiles/bin/herdr-navi-path" }
-"~/.local/bin/tmux-navi-path" = { source = "~/dotfiles/bin/tmux-navi-path" }
-"~/.local/bin/ssh-forward" = { source = "~/dotfiles/bin/ssh-forward" }
-"~/.local/bin/unarchive" = { source = "~/dotfiles/bin/unarchive" }
-"~/.local/bin/zoxide-select-path" = { source = "~/dotfiles/bin/zoxide-select-path" }
-
 [tasks."py:sync"]
 description = "Sync global Python packages and CLI-only tools"
 run = '''

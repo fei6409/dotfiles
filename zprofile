@@ -38,8 +38,11 @@ typeset -gU cdpath fpath mailpath path
 #   $cdpath
 # )
 
-# Set the list of directories that Zsh searches for programs.
+# Define PATH: search order for executables in Zsh.
 path=(
+  $HOME/dotfiles/bin(N)
+  $HOME/.local/bin(N)
+  $HOME/.cargo/bin(N)
   $HOME/.local/share/mise/shims(N)
   $HOME/{,s}bin(N)
   /opt/{homebrew,local}/{,s}bin(N)

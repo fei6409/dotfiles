@@ -29,15 +29,19 @@ alias fixmouse="printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?25h'"
 
 alias git='LANG=en_US.UTF-8 git'
 alias g='git'
+alias ga='git add'
 alias gama='git am --abort'
 alias gamc='git am --continue'
 alias gams='git am --skip'
 alias gab='git absorb -r'
 alias gau='git add -u'
+alias gb='git branch'
 alias gbu='git branch -u'
+alias gc='git commit --verbose'
 alias gca='git commit --amend'
 alias gcf='git commit --fixup'
 alias gcnv='git commit --amend --no-verify'
+alias gco='git checkout'
 alias gcs='git commit --amend --no-verify --signoff'
 alias gcp='git cherry-pick --ff --empty=drop'
 alias gcpa='git cherry-pick --abort'
@@ -48,6 +52,7 @@ alias gdc='git diff --cached'
 alias gdh='git diff HEAD'
 alias gdhh='git diff HEAD~'
 alias gds='git diff --staged'
+alias gf='git fetch'
 alias gfix='git log --pretty=fixes -1'
 alias gl='git log'
 alias glf='git log --follow'
@@ -69,9 +74,6 @@ alias grs='git reset --soft'
 alias gsh='git show'
 alias gst='git status'
 alias gsti='git status --ignored'
-
-# Call git-commit-lost directly
-alias gcl &>/dev/null && unalias gcl
 
 #
 # Jujutsu alias
@@ -131,6 +133,6 @@ fi
 # macOS
 if [[ "$OSTYPE" =~ ^darwin ]]; then
     # Use commands from coreutils
-    alias timeout='gtimeout'
-    alias date='gdate'
+    if_has gtimeout && alias timeout='gtimeout'
+    if_has gdate && alias date='gdate'
 fi
