@@ -18,7 +18,7 @@ return {
             lualine_x = { 'encoding' },
             lualine_y = {
                 'filetype',
-                { 'lsp_status', ignore_lsp = { 'copilot' } },
+                'lsp_status',
             },
             lualine_z = { 'location' },
         },

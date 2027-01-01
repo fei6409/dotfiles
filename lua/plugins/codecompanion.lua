@@ -1,7 +1,13 @@
 -- Generic LLM support
 -- https://github.com/olimorris/codecompanion.nvim
 
-return {
+local has_gemini = (os.getenv('LOCAL_GEMINI_API_KEY') or '') ~= '' and (os.getenv('LOCAL_GEMINI_URL') or '') ~= ''
+local xdg_config = os.getenv('XDG_CONFIG_HOME')
+local copilot_dir = (xdg_config and xdg_config ~= '' and xdg_config or vim.fn.expand('~/.config')) .. '/github-copilot'
+local has_copilot_auth = vim.uv.fs_stat(copilot_dir .. '/apps.json') ~= nil
+    or vim.uv.fs_stat(copilot_dir .. '/hosts.json') ~= nil
+
+local codecompanion = {
     'olimorris/codecompanion.nvim',
     dependencies = {
         'nvim-lua/plenary.nvim',
@@ -24,9 +30,11 @@ return {
         },
     },
     config = function()
-        local adapter = 'copilot'
+        local adapter = has_gemini and 'gemini' or 'copilot'
 
-        if os.getenv('LOCAL_GEMINI_API_KEY') and os.getenv('LOCAL_GEMINI_URL') then adapter = 'gemini' end
+        if adapter == 'copilot' and not has_copilot_auth then
+            vim.notify('GitHub Copilot is not authenticated. Run :Copilot auth', vim.log.levels.WARN)
+        end
 
         return require('codecompanion').setup {
             interactions = {
@@ -77,3 +85,19 @@ return {
         }
     end,
 }
+
+-- Only include copilot.lua on machines that need Copilot fallback and lack auth.
+if not has_gemini and not has_copilot_auth then
+    return {
+        codecompanion,
+        {
+            'zbirenbaum/copilot.lua',
+            cmd = { 'Copilot' },
+            opts = {
+                suggestion = { auto_trigger = false },
+            },
+        },
+    }
+end
+
+return codecompanion
