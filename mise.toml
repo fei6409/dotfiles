@@ -28,6 +28,7 @@ hyperfine = "latest"
 neovim = "latest"
 ripgrep = "latest"
 sd = "latest"
+sheldon = "latest"
 tmux = "latest"
 usage = "latest"
 zoxide = "latest"
@@ -140,6 +141,7 @@ gen_comp mise completion zsh
 gen_comp rg --generate=complete-zsh
 gen_comp ruff generate-shell-completion zsh
 gen_comp rustup completions zsh
+gen_comp sheldon completions --shell zsh
 gen_comp tombi completion zsh
 gen_comp tree-sitter complete --shell zsh
 gen_comp uv generate-shell-completion zsh
