@@ -201,8 +201,10 @@ unarchive() {
     "unarchive_${archive_type}" "${archive_orig_path}" "${temp_dir}"
   fi
 
-  local sub_files=()
-  mapfile -d '' -t sub_files < <(find "${temp_dir}" -maxdepth 1 -mindepth 1 -print0)
+  local sub_files=() file
+  while IFS= read -r -d '' file; do
+    sub_files+=("${file}")
+  done < <(find "${temp_dir}" -maxdepth 1 -mindepth 1 -print0)
 
   if (("${#sub_files[@]}" == 0)); then
     info "${archive_orig_path}: No file in archive!"
@@ -211,7 +213,7 @@ unarchive() {
 
   local target
   if (("${#sub_files[@]}" == 1)); then
-    local file="${sub_files[0]}"
+    file="${sub_files[0]}"
     local file_type
     file_type=$([[ -f "${file}" ]] && echo "file" || echo "directory")
     target="$(find_unique_name "$(basename "${file}")" "${file_type}")"
