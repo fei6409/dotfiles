@@ -1,5 +1,8 @@
 [dotfiles]
 "~/.Brewfile" = { source = "~/dotfiles/Brewfile" }
 
+[bootstrap.hooks]
+post-dotfiles = "brew bundle --global"
+
 [bootstrap.user]
 login_shell = "/bin/zsh"
