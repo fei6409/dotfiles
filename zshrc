@@ -35,14 +35,19 @@ if_has() { command -v "$1" &>/dev/null; }
 # shellcheck disable=SC1090
 chk_src() { [[ -f "$1" ]] && source "$1"; }
 
-# Cache tool shell-init scripts under XDG_CACHE_HOME; auto-regenerate when the binary is newer (-nt).
+# Cache static tool shell-init scripts under XDG_CACHE_HOME; auto-regenerate when the binary is newer (-nt).
 _cached_init() {
     if_has "$1" || return 0
     local cache="${XDG_CACHE_HOME:-$HOME/.cache}/${1}_init.zsh"
     if [[ ! -s "$cache" || "${commands[$1]}" -nt "$cache" ]]; then
-        mkdir -p "${cache:h}"
-        "$@" >| "$cache"
+        local tmp="${cache}.tmp.$$"
+        command mkdir -p "${cache:h}"
+        "$@" >| "$tmp" 2>/dev/null \
+            && [[ -s "$tmp" ]] \
+            && command mv -f "$tmp" "$cache" \
+            || command rm -f "$tmp"
     fi
+    [[ -s "$cache" ]] || return 0
     # shellcheck disable=SC1090
     source "$cache"
 }
@@ -75,7 +80,8 @@ export FZF_ALT_C_COMMAND="fd --type d"
 # Sources
 #
 
-_cached_init mise activate zsh
+# Do not cache `mise activate zsh`: it embeds snapshot PATH/MANPATH from the current shell.
+if_has mise && eval "$(mise activate zsh)"
 _cached_init zoxide init zsh
 _cached_init fzf --zsh
 
@@ -95,6 +101,7 @@ if [[ -f $HOME/.ssh/config ]]; then
     # shellcheck disable=SC1009,SC1072,SC1073
     () {
         setopt localoptions EXTENDED_GLOB
+        local l w
         local -a lines host_lines words hosts
         # Read file into array split by newlines (f)
         lines=(${(f)"$(<$HOME/.ssh/config)"})
