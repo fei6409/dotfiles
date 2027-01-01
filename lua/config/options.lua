@@ -10,7 +10,6 @@ opt.confirm = true -- Prompt to save changes before exiting a modified buffer
 opt.cursorline = true -- Highlight the current line
 opt.display = 'lastline,uhex' -- Show last line; show hex for non-printable chars
 opt.foldlevel = 99 -- No folding by default
-opt.foldmethod = 'expr' -- Leverage vim.treesitter.foldexpr() for folding
 opt.ignorecase = true -- Case-insensitive searching
 opt.laststatus = 3 -- Always show a global statusline
 opt.linebreak = true -- Wrap lines at convenient points
