@@ -9,7 +9,7 @@ KILL_PORT=""
 
 usage() {
   echo "Usage: $0 [-R] -j jump_host -p target_port [-l listen_port] [-t target_host]"
-  echo "       $0 -k listen_port"
+  echo "       $0 -k listen_port [-p target_port] [-t target_host]"
   echo ""
   echo "Options:"
   echo "  -j: Jump Host   (The SSH server)"
@@ -38,11 +38,14 @@ shift $((OPTIND - 1))
 
 # Kill logic
 if [[ -n "$KILL_PORT" ]]; then
+  TARGET_HOST=${TARGET_HOST:-localhost}
+  TARGET_PORT=${TARGET_PORT:-$KILL_PORT}
+
   # 1. Try canceling via ssh multiplexing
   for sock in ~/.ssh/ctrl-*; do
     if [[ -S "$sock" ]]; then
       for dir in "-L" "-R"; do
-        out=$(ssh -S "$sock" -O cancel "$dir" "$KILL_PORT:localhost:$KILL_PORT" dummy 2>&1 || true)
+        out=$(ssh -S "$sock" -O cancel "$dir" "$KILL_PORT:$TARGET_HOST:$TARGET_PORT" dummy 2>&1 || true)
         if [[ -z "$out" ]]; then
           echo "Cancelled tunnel on port $KILL_PORT."
           exit 0
@@ -51,23 +54,23 @@ if [[ -n "$KILL_PORT" ]]; then
     fi
   done
 
-  # 2. Fall back to lsof & kill for non-multiplexed tunnels
+  # 2. Fall back to lsof & kill for non-multiplexed ssh tunnels
   if ! command -v lsof &> /dev/null; then
     echo "Error: 'lsof' is required to kill a process by port." >&2
     exit 1
   fi
 
-  PIDS=$(sudo lsof -i TCP:"$KILL_PORT" -s TCP:LISTEN -t 2> /dev/null || true)
+  PIDS=$(lsof -a -c ssh -i TCP:"$KILL_PORT" -s TCP:LISTEN -t 2> /dev/null || true)
   if [[ -n "$PIDS" ]]; then
     # shellcheck disable=SC2086
-    if sudo kill $PIDS 2> /dev/null || kill $PIDS; then
-      echo "Killed process(es) on port $KILL_PORT (PIDs: $(echo $PIDS | xargs))."
+    if kill $PIDS; then
+      echo "Killed ssh tunnel on port $KILL_PORT (PIDs: $(echo $PIDS | xargs))."
     else
-      echo "Failed to kill process(es) on port $KILL_PORT." >&2
+      echo "Failed to kill ssh tunnel on port $KILL_PORT." >&2
       exit 1
     fi
   else
-    echo "No tunnel found on port $KILL_PORT."
+    echo "No ssh tunnel found on port $KILL_PORT."
   fi
   exit 0
 fi
