@@ -42,10 +42,16 @@ set shiftwidth=2 " determine the number of whitespace inserted for indentation (
 set softtabstop=2 " the width cursor moves when typing a tab
 set tabstop=2 " specify the width of a tab
 
-" Save backup, swap and undo files in /tmp
-set backupdir=/tmp//
-set directory=/tmp//
-set undodir=/tmp//
+" Save backup, swap and undo files under XDG state directory
+let s:vim_state_dir = empty($XDG_STATE_HOME) ? expand('~/.local/state/vim') : $XDG_STATE_HOME . '/vim'
+for s:subdir in ['backup', 'swap', 'undo']
+  if !isdirectory(s:vim_state_dir . '/' . s:subdir)
+    call mkdir(s:vim_state_dir . '/' . s:subdir, 'p', 0700)
+  endif
+endfor
+let &backupdir = s:vim_state_dir . '/backup//'
+let &directory = s:vim_state_dir . '/swap//'
+let &undodir = s:vim_state_dir . '/undo//'
 
 filetype plugin indent on
 let mapleader=' '
