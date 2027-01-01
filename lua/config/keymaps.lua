@@ -46,25 +46,10 @@ keyset('v', '<leader>y', '"+y', { desc = 'Yank selection to system clipboard' })
 keyset('n', '<leader>p', '"+p', { desc = 'Paste after from system clipboard' })
 keyset('n', '<leader>P', '"+P', { desc = 'Paste before from system clipboard' })
 
--- Close current buffer:
--- Switching to the next buffer, or previous one if at the end, before closing
--- the current buffer, ensuring not to circle back to the first buffer.
-keyset('n', '<leader>q', function()
-    local cur_buf = vim.api.nvim_get_current_buf()
-    local bufs = vim.api.nvim_list_bufs()
-    local last_buf
-    for i = #bufs, 1, -1 do
-        if vim.fn.buflisted(bufs[i]) == 1 then
-            last_buf = bufs[i]
-            break
-        end
-    end
-    if cur_buf == last_buf then
-        vim.cmd('bprevious|bwipeout #')
-    else
-        vim.cmd('bnext|bwipeout #')
-    end
-end, { desc = 'Close current buffer' })
+-- Native commenting mapped to backslash
+keyset('n', '\\', 'gcc', { remap = true, desc = 'Toggle comment line' })
+keyset('x', '\\', 'gc', { remap = true, desc = 'Toggle comment selection' })
+keyset('o', '\\', 'gc', { remap = true, desc = 'Comment textobject' })
 
 -- Toggle buffer diagnostics
 keyset('n', '<F1>', function()
