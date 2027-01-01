@@ -75,7 +75,7 @@ dotfiles.default_mode = "symlink"
 "~/.zprofile" = { source = "~/dotfiles/zprofile" }
 "~/.zlogin" = { source = "~/dotfiles/modules/prezto/runcoms/zlogin" }
 "~/.zlogout" = { source = "~/dotfiles/modules/prezto/runcoms/zlogout" }
-"~/.zshenv" = { source = "~/dotfiles/modules/prezto/runcoms/zshenv" }
+"~/.zshenv" = { source = "~/dotfiles/zshenv" }
 "~/.alias.zsh" = { source = "~/dotfiles/alias.zsh" }
 "~/.utils.zsh" = { source = "~/dotfiles/utils.zsh" }
 
