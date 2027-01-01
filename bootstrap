@@ -40,7 +40,7 @@ if ! if_has mise; then
       ;;
     debian)
       info 'Installing Mise via curl'
-      curl https://mise.run | sh
+      curl -fsSL https://mise.run | sh
       ;;
     *)
       printf 'Unsupported platform: %s\n' "$platform" >&2
