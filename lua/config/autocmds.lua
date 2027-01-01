@@ -1,5 +1,5 @@
 local autocmd = vim.api.nvim_create_autocmd
-local augroup_names = { 'yank', 'resize', 'close', 'spell', 'indent', 'trim' }
+local augroup_names = { 'yank', 'resize', 'close', 'indent', 'trim' }
 local augroups = {}
 local opts_buf = { buffer = true, silent = true }
 
@@ -10,7 +10,7 @@ end
 autocmd('TextYankPost', {
     group = augroups['yank'],
     desc = 'Highlight on yank',
-    callback = function() (vim.hl or vim.highlight).on_yank() end,
+    callback = function() vim.hl.on_yank() end,
 })
 
 autocmd('VimResized', {
@@ -34,24 +34,6 @@ autocmd('FileType', {
         vim.keymap.set('n', '<C-c>', '<cmd>bwipeout<cr>', opts_buf)
     end,
 })
-
-autocmd({ 'BufEnter' }, {
-    group = augroups['close'],
-    pattern = { 'fugitive://*', 'gitsigns://*' },
-    desc = 'Additional keymaps to close blame buffers',
-    callback = function()
-        vim.keymap.set('n', '<leader>q', '<cmd>bwipeout<cr>', opts_buf)
-        vim.keymap.set('n', '<C-c>', '<cmd>bwipeout<cr>', opts_buf)
-    end,
-})
-
--- Replaced by typos_lsp
--- autocmd('FileType', {
---     group = augroups['spell'],
---     pattern = { 'gitcommit', 'gitsendemail', 'jjdescription', 'markdown' },
---     desc = 'Enable spell checking',
---     callback = function() vim.opt_local.spell = true end,
--- })
 
 autocmd('FileType', {
     group = augroups['indent'],
@@ -85,7 +67,9 @@ autocmd('BufWritePre', {
         local skip_types = { 'diff', 'gitsendemail', 'markdown' }
 
         if vim.tbl_contains(skip_types, vim.bo.filetype) then return end
+        local view = vim.fn.winsaveview()
         -- `keeppatterns` prevents altering the search pattern
         vim.cmd('keeppatterns %s/\\s\\+$//e')
+        vim.fn.winrestview(view)
     end,
 })

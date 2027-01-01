@@ -28,7 +28,7 @@ keyset('n', '<C-l>', '<C-w>l', { desc = 'Window right' })
 keyset('n', '<leader>l', '<cmd>nohlsearch<cr>', { desc = 'Clear search highlight' })
 
 -- Unfold all folds
-keyset('n', '<leader>r', 'zR<cr>', { desc = 'Unfold all' })
+keyset('n', '<leader>r', 'zR', { desc = 'Unfold all' })
 
 -- Improved indenting in visual mode (keep selection)
 keyset('v', '<', '<gv', { desc = 'Indent left (keep selection)' })
