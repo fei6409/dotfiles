@@ -1,0 +1,12 @@
+#!/bin/sh
+# Shared delta pager for git and jj: enable side-by-side on wide terminals.
+cols=$({ stty size </dev/tty; } 2>/dev/null | awk '{print $2}')
+case "$cols" in
+  '' | *[!0-9]*) cols=80 ;;
+  *) ;;
+esac
+if [ "$cols" -ge 140 ]; then
+  exec delta --side-by-side "$@"
+else
+  exec delta "$@"
+fi

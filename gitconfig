@@ -3,7 +3,7 @@
   autocrlf = input # `input` for Linux or Mac, `true` for Windows
   commitgraph = true
   excludesfile = ~/.gitignore.global
-  pager = [[ $COLUMNS -ge 140 ]] && delta --side-by-side || delta
+  pager = delta-pager
 [absorb]
   autoStageIfNothingStaged = true
   maxStack = 20
