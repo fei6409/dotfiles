@@ -51,7 +51,7 @@ return {
                 tel_actions.close(prompt_bufnr)
                 for _, selection in ipairs(selections) do
                     local file = selection.path or selection.filename or selection[1]
-                    if file then vim.cmd('edit ' .. file) end
+                    if file then vim.cmd.edit(vim.fn.fnameescape(file)) end
                 end
             else
                 tel_actions.select_default(prompt_bufnr)
@@ -69,16 +69,6 @@ return {
                         ['<cr>'] = smart_open_multi,
                     },
                 },
-                vimgrep_arguments = {
-                    'rg',
-                    '--color=never',
-                    '--no-heading',
-                    '--with-filename',
-                    '--line-number',
-                    '--column',
-                    '--smart-case',
-                    '--trim', -- trim indentation
-                },
             },
             pickers = {
                 spell_suggest = {
@@ -87,12 +77,6 @@ return {
                 buffers = {
                     theme = 'dropdown',
                     previewer = false,
-                },
-                -- Anchor the current search results and re-perform fuzzy search.
-                live_grep = {
-                    mappings = {
-                        i = { ['<c-f>'] = tel_actions.to_fuzzy_refine },
-                    },
                 },
                 lsp_document_symbols = {
                     mappings = {

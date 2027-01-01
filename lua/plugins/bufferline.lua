@@ -49,6 +49,6 @@ return {
         { '<A-7>', '<cmd>BufferLineGoToBuffer 7<cr>', silent = true },
         { '<A-8>', '<cmd>BufferLineGoToBuffer 8<cr>', silent = true },
         { '<A-9>', '<cmd>BufferLineGoToBuffer 9<cr>', silent = true },
-        { '<A-0>', '<cmd>BufferLineGoToBuffer 0<cr>', silent = true },
+        { '<A-0>', '<cmd>BufferLineGoToBuffer -1<cr>', silent = true },
     },
 }

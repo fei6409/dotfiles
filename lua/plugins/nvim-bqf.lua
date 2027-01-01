@@ -13,7 +13,7 @@ return {
     },
     ft = { 'qf' },
     keys = {
-        { '<leader>co', '<cmd>copen<cr>', desc = 'Quickfix: Open list' },
+        { '<leader>sq', '<cmd>copen<cr>', desc = '[S]earch [Q]uickfix list' },
         { '<leader>q', '<cmd>cclose<cr>', ft = 'qf', desc = 'Quickfix: Close list' },
         { '<C-c>', '<cmd>cclose<cr>', ft = 'qf', desc = 'Quickfix: Close list' },
     },
