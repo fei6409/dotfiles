@@ -401,7 +401,7 @@ set -sa terminal-overrides ',*:Smulx=\E[4::%p1%dm'
 set -sa terminal-overrides ',*:Setulc=\E[58::2::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%d%;m'
 
 # faster command sequences (e.g. vim insert mode to normal mode)
-set -sg escape-time 0
+set -sg escape-time 10
 
 # redraw status line every 5 seconds
 set -g status-interval 5
@@ -436,7 +436,7 @@ bind | split-window -h
 bind _ split-window -v
 
 # Open new tmux window with Zoxide + FZF
-bind o display-popup -E -w 80% -h 80% "~/.local/bin/tmux-navi-path"
+bind o display-popup -E -w 80% -h 80% "tmux-navi-path"
 
 set -g status-justify centre
 
