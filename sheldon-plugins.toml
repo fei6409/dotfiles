@@ -1,0 +1,22 @@
+# Sheldon Zsh plugin configuration
+# https://sheldon.cli.rs/
+
+shell = "zsh"
+
+[plugins.pure]
+github = "fei6409/pure"
+apply = ["fpath"]
+
+[plugins.zsh-completions]
+github = "zsh-users/zsh-completions"
+dir = "src" # Completion files (_*) live under src/ in this repo
+apply = ["fpath"]
+
+[plugins.zsh-autosuggestions]
+github = "zsh-users/zsh-autosuggestions"
+
+[plugins.zsh-syntax-highlighting]
+github = "zsh-users/zsh-syntax-highlighting"
+
+[plugins.zsh-history-substring-search]
+github = "zsh-users/zsh-history-substring-search"

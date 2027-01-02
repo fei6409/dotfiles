@@ -9,7 +9,7 @@
 # Ensure path arrays do not contain duplicates.
 typeset -U path cdpath fpath
 
-# Filter out non-existent directories from fpath before loading prezto.
+# Filter out non-existent directories from fpath before loading plugins/compinit.
 # (N-/): N enables nullglob, - follows symlinks, / restricts to directories.
 # ${^fpath}(N-/) distributes the glob qualifier over every element.
 # shellcheck disable=SC1036
@@ -19,10 +19,10 @@ fpath=(
   ${^fpath}(N-/)
 )
 
-# Source Prezto.
-if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
+# Source Sheldon and Zsh base options (runs compinit before mise/zoxide/fzf).
+if [[ -s "${ZDOTDIR:-$HOME}/.sheldon.zsh" ]]; then
     # shellcheck disable=SC1091
-    source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
+    source "${ZDOTDIR:-$HOME}/.sheldon.zsh"
 fi
 
 #
@@ -151,8 +151,8 @@ autoload -Uz add-zsh-hook
 add-zsh-hook preexec _flag_mouse_reset_cmd
 add-zsh-hook precmd _reset_stuck_mouse_mode
 
-# Customized Pure.zsh
-fpath+=("$HOME/dotfiles/modules/pure")
+# Customized Pure.zsh (loaded via Sheldon; fall back to local submodule if absent)
+[[ -z "${fpath[(r)*/pure]}" && -d "$HOME/dotfiles/modules/pure" ]] && fpath+=("$HOME/dotfiles/modules/pure")
 autoload -U promptinit; promptinit
 prompt pure
 

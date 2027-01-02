@@ -69,14 +69,12 @@ dotfiles.default_mode = "symlink"
 "~/.config/nvim/lua" = { source = "~/dotfiles/lua" }
 "~/.vimrc" = { source = "~/dotfiles/vimrc" }
 
-# Zsh & Prezto
+# Zsh & Sheldon
 "~/.zshrc" = { source = "~/dotfiles/zshrc" }
-"~/.zprezto" = { source = "~/dotfiles/modules/prezto" }
-"~/.zpreztorc" = { source = "~/dotfiles/zpreztorc" }
 "~/.zprofile" = { source = "~/dotfiles/zprofile" }
-"~/.zlogin" = { source = "~/dotfiles/modules/prezto/runcoms/zlogin" }
-"~/.zlogout" = { source = "~/dotfiles/modules/prezto/runcoms/zlogout" }
 "~/.zshenv" = { source = "~/dotfiles/zshenv" }
+"~/.sheldon.zsh" = { source = "~/dotfiles/sheldon.zsh" }
+"~/.config/sheldon/plugins.toml" = { source = "~/dotfiles/sheldon-plugins.toml" }
 "~/.alias.zsh" = { source = "~/dotfiles/alias.zsh" }
 "~/.utils.zsh" = { source = "~/dotfiles/utils.zsh" }
 
@@ -150,11 +148,16 @@ fetch_comp dust "https://raw.githubusercontent.com/bootandy/dust/master/completi
 fetch_comp eza "https://raw.githubusercontent.com/eza-community/eza/main/completions/zsh/_eza"
 fetch_comp sd "https://raw.githubusercontent.com/chmln/sd/master/gen/completions/_sd"
 
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
 rm -f \
-  "$HOME/.cache/prezto/zcompdump" \
-  "$HOME/.cache/prezto/zcompdump.zwc" \
+  "$CACHE_DIR/zsh/zcompdump" \
+  "$CACHE_DIR/zsh/zcompdump.zwc" \
+  "$CACHE_DIR/sheldon_init.zsh" \
   "$HOME/.zcompdump" \
   "$HOME/.zcompdump.zwc"
+
+# Sync Zsh plugins
+if_has sheldon && sheldon lock
 
 # Sync Python packages
 mise run py:sync
