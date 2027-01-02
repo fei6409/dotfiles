@@ -135,3 +135,18 @@ approval, or a pre-approval stated in the gate itself, lifts them.
     -   **Git**: Amend earlier commits with `git commit --fixup=<sha>`, then
         `git rebase --autosquash <sha>~1` for standalone fixes. Use `git absorb`
         for scattered minor fixes.
+
+## Execution Tactics
+
+-   **Retry Limit**: After 3 failed fixes for the same error, stop and
+    re-diagnose or escalate (a worker escalates to its caller).
+-   **Output Comparison**: When comparing command or test output across runs,
+    redirect each run to `/tmp/<name>.log` and compare with `diff`.
+
+## Pre-Handoff Code Review
+
+Before handing off code changes, dispatch `adversarial-reviewer` on the diff.
+When the diff adds a file or changes > 50 lines, dispatch `simplicity-reviewer`
+in parallel on the same diff. Resolve every blocking finding in one pass
+(correctness overrides simplicity on conflict), then repeat on the edited diff
+(max 3 re-runs; report any remaining blocking findings to the user).
