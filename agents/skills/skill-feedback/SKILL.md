@@ -31,7 +31,10 @@ Feedback**.
     -   **Problem**: What the target made you do, or couldn't support.
     -   **Evidence**: Errors, iteration counts, or user corrections from this
         run.
-    -   **Proposed change**: A change that would have prevented it.
+    -   **Proposed change**: Shape workflow invariants and state transitions so
+        the right action is the default instead of patching the single case;
+        when no workflow change applies, generalize existing rules before adding
+        one for the failure class.
 3.  **Report**: Present the file path and a summary of each gap to the user, and
     wait for approval before editing any target.
 
@@ -43,11 +46,9 @@ Feedback**.
     or move it to the step that needs it, and never add a duplicate rule. If the
     target was never loaded, fix its `description` or `AGENTS.md` registry entry
     instead.
-2.  **Edit**: Fix the cause in the target's rules or flow so the edit covers
-    every input that would hit the gap, not only the reported one. Prefer
-    generalizing or merging existing rules over adding new ones; restructure the
-    flow when a new design covers more cases than patches would. Treat the
-    proposed change as a hint, not a spec.
+2.  **Edit**: Apply the **Proposed change** priority order above across every
+    input in the failure class, treating the saved proposal as a hint rather
+    than a spec.
 3.  **Replay**: Dispatch a fresh worker subagent with only the edited files and
     the gap's situation, and ask what it would do; a worker returns both to its
     caller to dispatch it. If the answer still hits the gap, return to step 2.
