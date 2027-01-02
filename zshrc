@@ -87,8 +87,6 @@ _cached_init fzf --zsh
 
 chk_src "$HOME/.utils.zsh"
 chk_src "$HOME/.alias.zsh"
-chk_src "$HOME/.work.zsh"
-chk_src "$HOME/.env.local"
 
 #
 # Others
@@ -121,7 +119,7 @@ if [[ -f $HOME/.ssh/config ]]; then
 fi
 
 # To boost command completion speed, only consider the following users
-zstyle ':completion:*' users fei6409 fshao root
+zstyle ':completion:*' users fei6409 root
 
 # No more type freeze after ctrl-s:
 # https://superuser.com/questions/1390977/pressing-ctrl-s-by-mistake-while-using-vim
@@ -134,8 +132,10 @@ umask 022
 # if_has starship && eval "$(starship init zsh)"
 
 # Terminal mouse reporting mode recovery for SSH, herdr, and tmux
+_mouse_reset_cmds=(ssh herdr tmux)
 _flag_mouse_reset_cmd() {
-    [[ "$2" =~ "^[[:space:]]*(ssh|herdr|tmux)([[:space:]]|$)" ]] && _need_mouse_reset=1
+    local pat="^[[:space:]]*(${(j:|:)_mouse_reset_cmds})([[:space:]]|$)"
+    [[ "$2" =~ "$pat" ]] && _need_mouse_reset=1
 }
 
 # Reset VT100/SGR mouse reporting (1000/1002/1003/1006) & restore cursor (25) to
@@ -155,6 +155,10 @@ add-zsh-hook precmd _reset_stuck_mouse_mode
 fpath+=("$HOME/dotfiles/modules/pure")
 autoload -U promptinit; promptinit
 prompt pure
+
+# Local and work overrides
+chk_src "$HOME/.work.zsh"
+chk_src "$HOME/.env.local"
 
 # Zsh profiling
 if [[ -n $ZPROF ]]; then

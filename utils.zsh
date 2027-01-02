@@ -66,7 +66,7 @@ gnb() {
         if [[ ${#remotes[@]} == 1 ]]; then
             upstream="${remotes[1]}/$2"
         else
-            local preferred=("goog" "arsp" "cros" "origin")
+            local -a preferred=("${MY_GIT_PREFERRED_REMOTES[@]:-origin}")
 
             for p in "${preferred[@]}"; do
                 for r in "${remotes[@]}"; do

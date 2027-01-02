@@ -3,7 +3,10 @@
 return {
     'lewis6991/gitsigns.nvim',
     event = 'VeryLazy',
-    cond = not vim.startswith(vim.fn.getcwd(), '/google/src/'),
+    cond = function()
+        local prefix = vim.env.MY_GITSIGNS_IGNORE_PREFIX
+        return not (prefix and prefix ~= '' and vim.fs.relpath(prefix, vim.fn.getcwd()))
+    end,
     opts = {
         -- Use committer_time instead of author_time
         current_line_blame_formatter = '<abbrev_sha> <author> (<committer_time:%R>) | <summary>',

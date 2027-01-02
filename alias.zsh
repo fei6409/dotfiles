@@ -141,7 +141,6 @@ else
     alias nvim='vim'
 fi
 if_has bat && alias cat='bat -p'
-if_has tmx2 && alias tmux='tmx2'
 if_has duf && alias df='duf'
 if_has dust && alias du='dust'
 if_has eza && alias ls='eza -F --icons=never'

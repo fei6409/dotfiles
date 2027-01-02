@@ -1,7 +1,7 @@
 -- Generic LLM support
 -- https://github.com/olimorris/codecompanion.nvim
 
-local has_gemini = (os.getenv('LOCAL_GEMINI_API_KEY') or '') ~= '' and (os.getenv('LOCAL_GEMINI_URL') or '') ~= ''
+local has_gemini = (os.getenv('MY_GEMINI_API_KEY') or '') ~= '' and (os.getenv('MY_GEMINI_URL') or '') ~= ''
 local xdg_config = os.getenv('XDG_CONFIG_HOME')
 local copilot_dir = (xdg_config and xdg_config ~= '' and xdg_config or vim.fn.expand('~/.config')) .. '/github-copilot'
 local has_copilot_auth = vim.uv.fs_stat(copilot_dir .. '/apps.json') ~= nil
@@ -50,9 +50,9 @@ local codecompanion = {
                     gemini = function()
                         return require('codecompanion.adapters').extend('gemini', {
                             env = {
-                                -- read pd-ai-key from envvar
-                                api_key = 'LOCAL_GEMINI_API_KEY',
-                                url = 'LOCAL_GEMINI_URL',
+                                -- read Gemini API credentials from env
+                                api_key = 'MY_GEMINI_API_KEY',
+                                url = 'MY_GEMINI_URL',
                             },
                             schema = {
                                 model = { default = 'gemini-3-flash-preview' },
