@@ -157,4 +157,6 @@ autoload -U promptinit; promptinit
 prompt pure
 
 # Zsh profiling
-[[ -n $ZPROF ]] && zprof
+if [[ -n $ZPROF ]]; then
+    zprof
+fi
